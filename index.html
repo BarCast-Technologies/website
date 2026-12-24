@@ -3,48 +3,163 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>BarCast Technologies Pty Ltd · Barwatch</title>
-  <meta name="description" content="BarCast Technologies Pty Ltd publishes Barwatch, coastal bar forecasts for recreational skippers in New South Wales and Queensland.">
-  <link rel="icon" href="favicon.png">
+  <title>BarCast Technologies Pty Ltd · Makers of Barwatch</title>
+  <meta name="description" content="BarCast Technologies Pty Ltd is the Australian company behind Barwatch, an app with 72-hour coastal bar forecasts and a Trip Planner for recreational skippers.">
+  <link rel="canonical" href="https://barcast-technologies.com/">
+  <link rel="icon" href="/favicon.png">
+  <meta property="og:title" content="BarCast Technologies Pty Ltd · Makers of Barwatch">
+  <meta property="og:description" content="72-hour coastal bar forecasts and a Trip Planner for recreational skippers.">
+  <meta property="og:url" content="https://barcast-technologies.com/">
   <style>
-    :root { --navy: #02122D; --deep: #0A2C5C; --mist: #A8D3FF; --white: #FFFFFF; }
+    :root { --navy: #02122D; --deep: #0A2C5C; --card: #0A1F40; --line: #1D3B66; --mist: #A8D3FF; --text: #DDE9F8; --white: #FFFFFF; }
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 16px; }
     body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-           background: var(--navy); color: var(--white); line-height: 1.55; }
-    header { background: var(--deep); padding: 48px 24px 40px; text-align: center; border-radius: 0 0 28px 28px; }
-    header img { width: min(70%, 360px); height: auto; }
-    header p { color: var(--mist); margin: 16px 0 0; font-size: 1.05rem; }
-    main { max-width: 680px; margin: 0 auto; padding: 32px 24px 48px; }
-    h2 { font-size: 1.15rem; margin: 32px 0 8px; }
-    p, li { color: #DDE9F8; }
+           background: var(--navy); color: var(--text); line-height: 1.6; overflow-wrap: break-word; }
     a { color: var(--mist); }
-    .note { border-left: 3px solid var(--mist); padding: 4px 0 4px 14px; margin: 24px 0; }
-    footer { text-align: center; color: #8FA9C8; font-size: 0.85rem; padding: 0 24px 32px; }
+    a:focus-visible { outline: 3px solid var(--mist); outline-offset: 3px; border-radius: 4px; }
+    img { display: block; max-width: 100%; height: auto; }
+    h1, h2, h3 { color: var(--white); line-height: 1.2; text-wrap: balance; }
+    h1 { font-size: clamp(1.9rem, 5vw, 2.9rem); margin: 0 0 16px; }
+    h2 { font-size: clamp(1.4rem, 3vw, 1.9rem); margin: 0 0 14px; }
+    p { margin: 0 0 14px; max-width: 62ch; }
+    ul { margin: 0 0 14px; padding-left: 20px; max-width: 60ch; }
+    li { margin-bottom: 8px; }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+    .top { background: var(--deep); border-radius: 0 0 28px 28px; }
+    .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding-top: 20px; padding-bottom: 20px; }
+    .bar strong { color: var(--white); }
+    nav { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+    nav a { text-decoration: none; padding: 6px 0; }
+    nav a:hover { text-decoration: underline; }
+    .hero { padding-top: 28px; padding-bottom: 48px; }
+    .hero .logo { width: min(75%, 300px); margin-bottom: 28px; }
+    .lead { font-size: 1.15rem; }
+    .soon { color: var(--white); font-weight: 600; }
+    section { padding: 56px 0 0; }
+    .split { display: grid; gap: 32px 56px; align-items: center; }
+    .shot { width: min(78vw, 290px); margin: 0 auto; border-radius: 28px; border: 1px solid var(--line); }
+    figure { margin: 0; }
+    figcaption { font-size: 0.9rem; color: var(--mist); text-align: center; margin: 12px auto 0; max-width: 34ch; }
+    dl { margin: 0; border-top: 1px solid var(--line); }
+    dl div { display: grid; grid-template-columns: 132px 1fr; gap: 4px 20px; padding: 12px 0; border-bottom: 1px solid var(--line); align-items: start; }
+    dt span { display: inline-block; min-width: 118px; text-align: center; font-weight: 700; font-size: 0.9rem; border-radius: 8px; padding: 4px 10px; }
+    dd { margin: 0; }
+    .note { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px 8px; margin-top: 28px; }
+    .facts div { grid-template-columns: 150px 1fr; }
+    .facts dt { color: var(--mist); }
+    footer { border-top: 1px solid var(--line); margin-top: 64px; padding: 28px 0 40px; font-size: 0.95rem; }
+    footer nav { margin-bottom: 14px; }
+    @media (min-width: 760px) { .split { grid-template-columns: 1.15fr 0.85fr; } .flip > figure { order: -1; } .flip { grid-template-columns: 0.85fr 1.15fr; } }
+    @media (max-width: 480px) { dl div, .facts div { grid-template-columns: 1fr; } }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   </style>
 </head>
 <body>
-  <header>
-    <img src="barwatch-logo.png" alt="Barwatch">
-    <p>Coastal bar forecasts for recreational skippers</p>
+  <header class="top">
+    <div class="wrap bar">
+      <strong>BarCast Technologies Pty Ltd</strong>
+      <nav aria-label="Main">
+        <a href="#forecasts">72-hour forecasts</a>
+        <a href="#trip-planner">Trip Planner</a>
+        <a href="#company">Company</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+    <div class="wrap hero split">
+      <div>
+        <img class="logo" src="/barwatch-logo.png" alt="Barwatch: coastal bar forecasts">
+        <h1>Forecasts for coastal bar crossings</h1>
+        <p class="lead">BarCast Technologies Pty Ltd is the Australian company behind Barwatch, an app that helps recreational skippers see how rough a coastal bar is forecast to be, hour by hour.</p>
+        <p class="soon">Coming soon to iPhone and Android.</p>
+      </div>
+      <figure>
+        <img class="shot" src="/images/barwatch-bar-forecast.jpg" width="600" height="1304" alt="Barwatch showing the Gold Coast Seaway rated Moderate, with swell, wind, ocean tide and estimated bar current">
+      </figure>
+    </div>
   </header>
-  <main>
-    <h2>About us</h2>
-    <p>BarCast Technologies Pty Ltd is an Australian company that develops <strong>Barwatch</strong>, a mobile app that
-      rates forecast conditions at coastal bar crossings in New South Wales and south-east Queensland.</p>
 
-    <h2>Barwatch</h2>
-    <p>Barwatch combines marine weather forecasts and tides into an hourly rating for each bar, from Mild to Treacherous,
-      and shows the reasons behind every rating so skippers can see how it was worked out. It also helps plan a trip
-      around the bar on the way out and back.</p>
-    <p>Barwatch is coming soon to iPhone.</p>
+  <main class="wrap">
+    <section id="barwatch">
+      <h2>What Barwatch does</h2>
+      <p>A coastal bar is the shallow stretch where a river or harbour meets the sea. Swell, wind and an outgoing tide can turn it rough within a few hours, and every bar behaves differently.</p>
+      <p>Barwatch brings the marine weather forecast and tides together and gives each bar one of five ratings. Each bar has its own method, built around the way it faces and how its tide runs, and the app shows the reasons behind every rating.</p>
+      <p>It covers 23 bars: 16 in New South Wales, 5 in Queensland and 2 in Victoria. Bars we’re still refining are marked Preliminary in the app.</p>
+      <dl aria-label="The five ratings">
+        <div><dt><span style="background:#399DEB;color:#02122D">Mild</span></dt><dd>Relatively mild forecast conditions, with some swell and chop expected. Localised hazards may still exist.</dd></div>
+        <div><dt><span style="background:#EAB308;color:#02122D">Moderate</span></dt><dd>Noticeable swell, chop or tidal influence. Increased caution and competent vessel handling required.</dd></div>
+        <div><dt><span style="background:#F08032;color:#02122D">Rough</span></dt><dd>Difficult conditions, with potential for steep seas, breaking waves and significant tidal influence.</dd></div>
+        <div><dt><span style="background:#DC3545;color:#FFFFFF">Severe</span></dt><dd>Very difficult conditions, with significant breaking-wave potential. Crossing not advised.</dd></div>
+        <div><dt><span style="background:#791C32;color:#FFFFFF;box-shadow:inset 0 0 0 1px #E8B4C0">Treacherous</span></dt><dd>Extreme, potentially life-threatening conditions. Do not attempt to cross.</dd></div>
+      </dl>
+      <div class="note">
+        <p>Barwatch ratings describe forecast conditions only. They are not a judgement on whether to cross. Bar crossings always carry risk: check official warnings and local conditions, and make your own decision.</p>
+      </div>
+    </section>
 
-    <p class="note">Barwatch ratings describe forecast environmental conditions only. They are not a judgement on whether
-      to cross. Bar crossings always carry risk: check official warnings and local conditions, and make your
-      own decision before crossing.</p>
+    <section id="forecasts" class="split flip">
+      <figure>
+        <img class="shot" src="/images/barwatch-72-hours.jpg" width="600" height="1304" loading="lazy" alt="Barwatch’s Next 72 hours list, with a rating, swell, wind and tide for each time">
+        <figcaption>The 72-hour forecast for the Gold Coast Seaway</figcaption>
+      </figure>
+      <div>
+        <h2>72-hour bar forecasts</h2>
+        <p>Every bar has an hourly forecast for the next 72 hours, so a skipper can look at Saturday’s conditions on Thursday.</p>
+        <ul>
+          <li>A rating for each hour, updated through the day as new weather data arrives.</li>
+          <li>The swell, wind, tide and estimated bar current behind it.</li>
+          <li>A note when conditions could turn out rougher than the main rating.</li>
+          <li>Links to the official bar camera where there is one, and to Bureau of Meteorology warnings.</li>
+        </ul>
+        <p>If the weather data is missing or too old, Barwatch shows “No data” instead of guessing.</p>
+      </div>
+    </section>
 
-    <h2>Contact</h2>
-    <p>Email: <a href="mailto:admin@barcast-technologies.com">admin@barcast-technologies.com</a></p>
+    <section id="trip-planner" class="split">
+      <div>
+        <h2>Trip Planner</h2>
+        <p>Conditions on the way home can be very different from the way out. The Trip Planner rates both crossings together.</p>
+        <ul>
+          <li>Choose a bar, a departure time and a return time within the next 72 hours.</li>
+          <li>See the forecast rating and the reasons for each crossing.</li>
+          <li>See whether nearby hours are forecast to have a lower rating.</li>
+        </ul>
+        <p>Skippers can also add their experience and boat, so the advice shown alongside a rating suits them. Their boat never lowers the rating itself.</p>
+      </div>
+      <figure>
+        <img class="shot" src="/images/barwatch-trip-planner.jpg" width="600" height="1304" loading="lazy" alt="Barwatch’s Plan a Trip screen, with departure and return times chosen for the Gold Coast Seaway">
+        <figcaption>Planning a trip out and back on the same day</figcaption>
+      </figure>
+    </section>
+
+    <section id="company">
+      <h2>About BarCast Technologies</h2>
+      <p>BarCast Technologies Pty Ltd develops, owns and runs Barwatch. We’re an Australian company, and Barwatch is made for people who take their own boats offshore to fish, dive and cruise.</p>
+      <dl class="facts">
+        <div><dt>Company</dt><dd>BarCast Technologies Pty Ltd</dd></div>
+        <div><dt>ACN</dt><dd>704 881 550</dd></div>
+        <div><dt>Country</dt><dd>Australia</dd></div>
+        <div><dt>Product</dt><dd>Barwatch, a subscription app for iPhone and Android (coming soon)</dd></div>
+      </dl>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <p>For questions about the company, the app or your account, email <a href="mailto:admin@barcast-technologies.com">admin@barcast-technologies.com</a>.</p>
+    </section>
   </main>
-  <footer>© 2026 BarCast Technologies Pty Ltd</footer>
+
+  <footer>
+    <div class="wrap">
+      <nav aria-label="Legal">
+        <a href="/terms/">Terms and Conditions</a>
+        <a href="/privacy/">Privacy Policy</a>
+        <a href="/delete-account/">Delete your account</a>
+        <a href="mailto:admin@barcast-technologies.com">admin@barcast-technologies.com</a>
+      </nav>
+      <p>© 2026 BarCast Technologies Pty Ltd · ACN 704 881 550</p>
+      <p>Weather data by <a href="https://open-meteo.com/">Open-Meteo.com</a>. Screenshots show example forecasts from December 2026.</p>
+    </div>
+  </footer>
 </body>
 </html>
